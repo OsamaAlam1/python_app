@@ -1,0 +1,43 @@
+# ============================================================
+# VULNERABLE DEPENDENCIES - For DevSecOps Practice
+# These versions contain known CVEs for Snyk/OWASP scanning
+# ============================================================
+
+# Core Framework - old vulnerable version
+Flask==2.0.1
+
+# JWT - vulnerable version allows algorithm confusion
+PyJWT==1.7.1
+
+# Requests - older version with CVEs
+requests==2.20.0
+
+# SQLAlchemy - older vulnerable version
+SQLAlchemy==1.3.0
+
+# Cryptography - old version
+cryptography==2.8
+
+# XML parsing
+lxml==4.6.3
+
+# Jinja2 - old version with SSTI vulnerabilities
+Jinja2==2.11.3
+
+# Werkzeug - older vulnerable version
+Werkzeug==1.0.1
+
+# PyYAML - vulnerable to arbitrary code execution
+PyYAML==5.3.1
+
+# Pillow - old version with CVEs
+Pillow==8.1.0
+
+# Paramiko - old version
+paramiko==2.7.1
+
+# urllib3 - vulnerable version
+urllib3==1.24.1
+
+# Setuptools - vulnerable version
+setuptools==45.0.0

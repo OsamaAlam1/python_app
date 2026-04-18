@@ -1,0 +1,41 @@
+version: '3.8'
+
+# ============================================================
+# VULNERABLE DOCKER COMPOSE - For DevSecOps Practice
+# ============================================================
+
+services:
+  web:
+    build: .
+    ports:
+      - "5000:5000"
+      - "22:22"     # VULNERABILITY: Exposing SSH
+    environment:
+      # VULNERABILITY: Secrets in docker-compose
+      - SECRET_KEY=super_secret_key_12345
+      - DB_PASSWORD=admin123
+      - AWS_ACCESS_KEY_ID=AKIAIOSFODNN7EXAMPLE
+      - AWS_SECRET_ACCESS_KEY=wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY
+      - FLASK_DEBUG=1
+    volumes:
+      # VULNERABILITY: Mounting docker socket (container escape)
+      - /var/run/docker.sock:/var/run/docker.sock
+      # VULNERABILITY: Mounting host filesystem
+      - /:/host:ro
+    # VULNERABILITY: Privileged mode
+    privileged: true
+    # VULNERABILITY: No resource limits
+    restart: always
+
+  db:
+    image: mysql:5.7
+    environment:
+      # VULNERABILITY: Weak root password
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: appdb
+      MYSQL_USER: admin
+      MYSQL_PASSWORD: admin123
+    ports:
+      # VULNERABILITY: DB exposed to host
+      - "3306:3306"
+    # VULNERABILITY: No volume for persistence
